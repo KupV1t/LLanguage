@@ -1,0 +1,223 @@
+/*
+  theme.qss — Глобальна темна тема MangaUA Reader
+  -------------------------------------------------
+  Токени кольорів:
+    --ink:        #0f0e0d   (текст на світлому фоні)
+    --paper:      #f5f0e8   (сторінка манги)
+    --warm-dark:  #1c1814   (header/footer bg)
+    --panel-bg:   #17140f   (загальний фон застосунку)
+    --card-bg:    #1f1b14   (картки, поля вводу)
+    --card-2:     #252018   (другорядні елементи)
+    --border:     #2e2820
+    --amber:      #e8a020
+    --amber-dim:  #8a5e10
+    --txt-main:   #f0ead8
+    --txt-dim:    #7a6e58
+    --txt-mid:    #b0a488
+*/
+
+/* ── Базовий фон застосунку ───────────────────────────────────────────────── */
+QMainWindow, QWidget {
+    background-color: #17140f;
+    color: #f0ead8;
+    font-family: "Literata", Georgia, serif;
+    font-size: 13px;
+}
+
+/* ── Глобальний скролбар ──────────────────────────────────────────────────── */
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+    margin: 0;
+    border-radius: 3px;
+}
+QScrollBar::handle:vertical {
+    background: #2e2820;
+    border-radius: 3px;
+    min-height: 24px;
+}
+QScrollBar::handle:vertical:hover { background: #3e3830; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 6px;
+    margin: 0;
+    border-radius: 3px;
+}
+QScrollBar::handle:horizontal {
+    background: #2e2820;
+    border-radius: 3px;
+    min-width: 24px;
+}
+QScrollBar::handle:horizontal:hover { background: #3e3830; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+
+/* ── Розподільник (QSplitter) ─────────────────────────────────────────────── */
+QSplitter::handle {
+    background: #2e2820;
+    width: 2px;
+}
+QSplitter::handle:hover { background: #8a5e10; }
+
+/* ── Тултіп ──────────────────────────────────────────────────────────────── */
+QToolTip {
+    background: #252018;
+    color: #b0a488;
+    border: 1px solid #2e2820;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+}
+
+/* ── QMessageBox / діалоги ───────────────────────────────────────────────── */
+QDialog {
+    background: #1c1814;
+    border: 1px solid #2e2820;
+}
+QLabel {
+    color: #f0ead8;
+    background: transparent;
+}
+
+/* ── Кнопки (загальні fallback-стилі) ────────────────────────────────────── */
+QPushButton {
+    background: #1f1b14;
+    color: #b0a488;
+    border: 1px solid #2e2820;
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-family: "Syne", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+}
+QPushButton:hover  { background: #252018; color: #f0ead8; border-color: #8a5e10; }
+QPushButton:pressed { background: #1a1510; }
+QPushButton:disabled { color: #3a3430; border-color: #2e2820; background: #1a1510; }
+
+/* ── QLineEdit (загальний fallback) ──────────────────────────────────────── */
+QLineEdit {
+    background: #1f1b14;
+    color: #f0ead8;
+    border: 1px solid #2e2820;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    selection-background-color: #8a5e1066;
+}
+QLineEdit:focus {
+    border-color: #8a5e10;
+}
+QLineEdit::placeholder { color: #5a5040; }
+
+/* ── QComboBox ───────────────────────────────────────────────────────────── */
+QComboBox {
+    background: #1f1b14;
+    color: #f0ead8;
+    border: 1px solid #2e2820;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+}
+QComboBox:hover  { border-color: #8a5e10; }
+QComboBox:focus  { border-color: #8a5e10; }
+QComboBox QAbstractItemView {
+    background: #1f1b14;
+    border: 1px solid #2e2820;
+    selection-background-color: #e8a02022;
+    color: #f0ead8;
+}
+QComboBox::drop-down  { border: none; width: 24px; }
+QComboBox::down-arrow { image: none; width: 0; }
+
+/* ── QCheckBox / QRadioButton ────────────────────────────────────────────── */
+QCheckBox, QRadioButton {
+    color: #b0a488;
+    spacing: 8px;
+    font-size: 12px;
+}
+QCheckBox::indicator {
+    width: 14px; height: 14px;
+    border: 1px solid #2e2820;
+    border-radius: 3px;
+    background: #1f1b14;
+}
+QCheckBox::indicator:checked {
+    background: #e8a020;
+    border-color: #e8a020;
+}
+
+/* ── QGroupBox ───────────────────────────────────────────────────────────── */
+QGroupBox {
+    border: 1px solid #2e2820;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding-top: 8px;
+    font-family: "Syne", sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: #7a6e58;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 10px;
+    padding: 0 4px;
+    background: #17140f;
+}
+
+/* ── QTabWidget ──────────────────────────────────────────────────────────── */
+QTabWidget::pane {
+    border: 1px solid #2e2820;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+}
+QTabBar::tab {
+    background: #1c1814;
+    border: 1px solid #2e2820;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+    padding: 6px 16px;
+    color: #7a6e58;
+    font-family: "Syne", sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+}
+QTabBar::tab:selected { background: #252018; color: #e8a020; border-bottom: 2px solid #e8a020; }
+QTabBar::tab:hover:!selected { color: #b0a488; }
+
+/* ── QProgressBar ────────────────────────────────────────────────────────── */
+QProgressBar {
+    background: #2e2820;
+    border: none;
+    border-radius: 3px;
+    height: 4px;
+    text-align: center;
+    color: transparent;
+}
+QProgressBar::chunk {
+    background: #e8a020;
+    border-radius: 3px;
+}
+
+/* ── QStatusBar (якщо буде використана) ──────────────────────────────────── */
+QStatusBar {
+    background: #1c1814;
+    border-top: 1px solid #2e2820;
+    color: #7a6e58;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+}
+
+/* ── QFrame роздільники ──────────────────────────────────────────────────── */
+QFrame[frameShape="4"],   /* VLine */
+QFrame[frameShape="5"] {  /* HLine */
+    color: #2e2820;
+}
+
+/* ── QScrollArea ─────────────────────────────────────────────────────────── */
+QScrollArea { background: transparent; border: none; }
+QScrollArea > QWidget > QWidget { background: transparent; }

@@ -1,0 +1,41 @@
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PySide / Qt specific
+*.qmlc
+*.jsc
+*.qrc.py
+
+# VS Code settings
+.vscode/
+
+# Local configuration
+.env
+config.local.json
+.DS_Store
+
+# User-specific application data (if you save anything locally)
+models/
+downloads/
+temp/
+logs/
+*.log
+
+# Type checkers
+.mypy_cache/
+.pyre/
+.pytest_cache/
+app/__init__.py
+app/dialogs/__init__.py
+app/panels/__init__.py
+app/styles/__init__.py
+app/views/__init__.py
+app/widgets/__init__.py
